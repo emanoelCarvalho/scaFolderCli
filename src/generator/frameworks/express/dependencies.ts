@@ -39,8 +39,11 @@ export const VERSIONS = {
   prettier: '^3.9.6',
   globals: '^16.5.0',
 
-  vitest: '^4.1.11',
-  '@vitest/coverage-v8': '^4.1.11',
+  vitest: '^5.1.2',
+  '@vitest/coverage-v8': '^5.1.2',
+  // A peer of vitest since 5.0. npm and pnpm install peers on their own; Yarn
+  // does not, so it is declared rather than left implicit.
+  vite: '^8.4.0',
   supertest: '^7.2.2',
   '@types/supertest': '^7.2.1',
 } as const satisfies Record<string, string>;
@@ -96,7 +99,7 @@ export function resolveDependencies(config: ProjectConfig): DependencySet {
   if (config.testing === 'vitest') {
     Object.assign(
       devDependencies,
-      pick('vitest', '@vitest/coverage-v8', 'supertest', '@types/supertest'),
+      pick('vitest', '@vitest/coverage-v8', 'vite', 'supertest', '@types/supertest'),
     );
   }
 

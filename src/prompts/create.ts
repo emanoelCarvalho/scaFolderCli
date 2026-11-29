@@ -28,9 +28,10 @@ export interface PromptOptions {
   defaultProjectName?: string;
 }
 
-function unwrap<T>(value: T | symbol): T {
+/** Strips clack's cancel symbol from a prompt result, aborting on cancel. */
+function unwrap<T>(value: T): Exclude<T, symbol> {
   if (p.isCancel(value)) throw cancelled();
-  return value as T;
+  return value as Exclude<T, symbol>;
 }
 
 /**

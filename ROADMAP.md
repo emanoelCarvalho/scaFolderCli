@@ -91,24 +91,50 @@ A web client, not a full-stack server (see `docs/adr/0005-frontend-scope.md`).
 - [ ] Jest
 - [ ] Layered architecture layout
 
-## Phase 5 — Svelte
+## Phase 5 — Svelte ✅
 
-Same specification as Phase 4, following SvelteKit conventions.
+Same specification as Phase 4, expressed the way SvelteKit does it.
 
-## Phase 6 — Hardening
+- [x] Delegate initialisation to `sv create`, using its official add-ons for
+      Prettier, ESLint, Vitest, Tailwind and the Node adapter
+- [x] Validated configuration under `$lib/server`, which SvelteKit refuses to
+      bundle into client code
+- [x] Authentication through **form actions**, not API routes — the framework's
+      own answer, and one that works with JavaScript disabled
+- [x] `hooks.server.ts` puts the session on `event.locals` once per request
+- [x] Svelte 5 runes throughout; the component set from the spec
+- [x] Vitest (unit), Dockerfile on the Node adapter, compose file
+- [x] Golden project smoke test: install → typecheck → lint → format → test →
+      build → docker build
+- [x] Verified running: route protection, form actions, httpOnly cookies, no
+      token in the rendered HTML, and a real 303 redirect without JavaScript
+- [ ] Component tests (they run through Playwright, which downloads a browser)
+- [ ] Layered architecture layout
 
-- [ ] Full compatibility-matrix coverage
-- [ ] Docker build tests for every framework
-- [ ] Security review of every generated template
-- [ ] `npm pack` + install-from-tarball test
-- [ ] Cross-platform validation (macOS, Linux, Windows) in CI
+## Phase 6 — Hardening ✅
+
+- [x] Full compatibility-matrix coverage
+- [x] Docker build tests for every framework
+- [x] Security sweep across every generated template, run on each build
+- [x] `npm pack` + install-from-tarball test, including generating from the
+      installed package
+- [x] Cross-platform CI (Linux, macOS, Windows on Node 22, 24 and 26)
 
 ## Phase 7 — Release
 
-- [ ] Semantic versioning and changelog
-- [ ] Release pipeline
-- [ ] Published documentation
-- [ ] npm publication
+- [x] Semantic versioning and a changelog
+- [x] Release pipeline: tag → verify → golden projects → publish with provenance
+- [x] Published documentation (README, ARCHITECTURE, CONVENTIONS, AGENTS, ADRs)
+- [ ] npm publication — the one step that is deliberately manual
+
+Publishing is a one-way door. It runs from a `v*` tag, and only after the full
+suite and all four golden projects pass:
+
+```bash
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+The workflow needs an `NPM_TOKEN` repository secret.
 
 ## Deliberately deferred
 

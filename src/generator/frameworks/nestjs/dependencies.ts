@@ -23,8 +23,11 @@ export const VERSIONS = {
   prisma: '^7.9.1',
   dotenv: '^17.4.2',
 
-  vitest: '^4.1.11',
-  '@vitest/coverage-v8': '^4.1.11',
+  vitest: '^5.1.2',
+  '@vitest/coverage-v8': '^5.1.2',
+  // A peer of vitest since 5.0. npm and pnpm install peers on their own; Yarn
+  // does not, so it is declared rather than left implicit.
+  vite: '^8.4.0',
   'unplugin-swc': '^1.5.11',
   '@swc/core': '^1.16.1',
   supertest: '^7.2.2',
@@ -75,7 +78,7 @@ export function resolveDependencies(config: ProjectConfig): DependencySet {
   if (config.testing === 'vitest') {
     Object.assign(
       devDependencies,
-      pick('vitest', '@vitest/coverage-v8', 'unplugin-swc', '@swc/core'),
+      pick('vitest', '@vitest/coverage-v8', 'vite', 'unplugin-swc', '@swc/core'),
     );
   }
 

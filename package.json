@@ -14,9 +14,18 @@
     "boilerplate"
   ],
   "license": "MIT",
+  "author": "emanoelCarvalho",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emanoelCarvalho/scaFolderCli.git"
+  },
+  "homepage": "https://github.com/emanoelCarvalho/scaFolderCli#readme",
+  "bugs": {
+    "url": "https://github.com/emanoelCarvalho/scaFolderCli/issues"
+  },
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
   },
   "bin": {
     "scafoldercli": "dist/cli.js"
@@ -50,27 +59,27 @@
     "prepack": "npm run clean && npm run build",
     "test:all": "vitest run",
     "verify:full": "npm run verify && npm run test:integration",
-    "test:golden": "vitest run tests/integration/nestjs-golden.test.ts tests/integration/express-golden.test.ts tests/integration/nextjs-golden.test.ts",
+    "test:golden": "vitest run tests/integration/nestjs-golden.test.ts tests/integration/express-golden.test.ts tests/integration/nextjs-golden.test.ts tests/integration/svelte-golden.test.ts",
     "test:package": "vitest run tests/integration/package.test.ts"
   },
   "publishConfig": {
     "access": "public"
   },
   "dependencies": {
-    "@clack/prompts": "^1.7.0",
-    "commander": "^15.0.0",
+    "@clack/prompts": "^1.9.0",
+    "commander": "^15.1.0",
     "eta": "^4.6.0",
     "picocolors": "^1.1.1",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.2.0",
-    "eslint": "^10.9.0",
-    "eslint-config-prettier": "^10.1.8",
-    "prettier": "^3.9.6",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.67.0",
-    "vitest": "^4.1.11"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
   }
 }
