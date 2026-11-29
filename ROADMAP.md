@@ -118,7 +118,7 @@ Same specification as Phase 4, expressed the way SvelteKit does it.
 - [x] Security sweep across every generated template, run on each build
 - [x] `npm pack` + install-from-tarball test, including generating from the
       installed package
-- [x] Cross-platform CI (Linux, macOS, Windows on Node 22 and 24)
+- [x] Cross-platform CI (Linux, macOS, Windows on Node 22, 24 and 26)
 
 ## Phase 7 — Release
 

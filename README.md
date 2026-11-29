@@ -41,7 +41,7 @@ Or globally:
 npm install -g scafoldercli
 ```
 
-Requires Node.js 20.11 or newer.
+Requires Node.js 22.23.5+, 24.22.3+ or 26.13.1+ (the first releases of each supported line with the November 2026 security fixes).
 
 ## Usage
 
