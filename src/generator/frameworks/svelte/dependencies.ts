@@ -10,6 +10,12 @@ import type { ProjectConfig } from '../../../config/schema.js';
  */
 export const VERSIONS = {
   zod: '^4.5.4',
+
+  // Overrides the range the vitest add-on writes (^4.x). Vitest 4 pulls
+  // `@vitejs/devtools-vitest` in as a peer, and its `vitest: "*"` peer
+  // resolves to the latest major. npm 10, bundled with Node 22, crashes on that
+  // peer set (vitest-dev/vitest#11245). Staying on the latest major avoids it.
+  vitest: '^5.1.2',
 } as const satisfies Record<string, string>;
 
 type PackageName = keyof typeof VERSIONS;
@@ -23,8 +29,11 @@ export interface DependencySet {
   devDependencies: JsonObject;
 }
 
-export function resolveDependencies(_config: ProjectConfig): DependencySet {
-  return { dependencies: pick('zod'), devDependencies: {} };
+export function resolveDependencies(config: ProjectConfig): DependencySet {
+  return {
+    dependencies: pick('zod'),
+    devDependencies: config.testing === 'vitest' ? pick('vitest') : {},
+  };
 }
 
 /**

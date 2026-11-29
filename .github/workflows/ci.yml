@@ -52,6 +52,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
+          # Keep this on the oldest supported line. Node 22 bundles npm 10,
+          # whose resolver is stricter than npm 11's: a generated project that
+          # installs here installs everywhere (see vitest-dev/vitest#11245).
           node-version: 22
           cache: npm
       - run: npm ci
